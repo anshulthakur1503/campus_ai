@@ -1,0 +1,178 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+ENV/
+env/
+.venv
+.env
+env.bak/
+venv.bak/
+
+# Django
+*.log
+db.sqlite3
+db.sqlite3-journal
+/media
+/static
+*.pot
+.env
+.env.local
+.env.*.local
+
+# IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# Testing
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+htmlcov/
+
+# Debugging
+.debugger_history
+pdb.session
+
+# OS
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+
+# Project specific
+/logs
+/uploads
+/temp
+*.pid
+*.lock
+instance/
+
+# Environment-specific
+.vscode/settings.json
+.env.production
+.env.staging
+.env.development
+
+# API Keys and Secrets
+*.key
+*.pem
+*.pfx
+secrets.json
+
+# Compiled files
+*.co
+*.a
+*.o
+
+# Backup files
+*.backup
+*.orig
+*~
+
+# Database backups
+*.dump
+*.sql
+
+# Media uploads (keep directory structure)
+media/*
+!media/.gitkeep
+
+# Static files after collection
+staticfiles/
+
+# Dependencies
+.venv/
+venv/
+ENV/
+
+# Installation artifacts
+setup.py
+setup.cfg
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+
+# MacOS
+.AppleDouble
+.LSOverride
+._*
+
+# Misc
+.cache/
+.webassets-cache
+instance/
+.scrapy
+
+# Documentation
+docs/_build/
+site/
+
+# Node modules (if using frontend build tools)
+node_modules/
+npm-debug.log
+yarn-error.log
+.npm
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# CI/CD
+.github/workflows/secrets.yml
+.gitlab-ci.yml.bak
+
+# Local development overrides
+local_settings.py
+local_settings_*.py

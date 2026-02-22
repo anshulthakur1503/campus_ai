@@ -1,0 +1,275 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Orders - Smart Campus{% endblock %}
+
+{% block page_title %}
+<h1 class="display-5 fw-bold">My Orders</h1>
+<p class="text-muted">Track and manage your food orders</p>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="bg-primary bg-opacity-10 p-3 rounded">
+                                <i class="fas fa-shopping-bag fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                        <div class="ms-3">
+                            <p class="text-muted mb-1">Total Orders</p>
+                            <h5 class="mb-0 fw-bold">{{ stats.total_orders }}</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="bg-success bg-opacity-10 p-3 rounded">
+                                <i class="fas fa-check-circle fa-2x text-success"></i>
+                            </div>
+                        </div>
+                        <div class="ms-3">
+                            <p class="text-muted mb-1">Completed</p>
+                            <h5 class="mb-0 fw-bold">{{ stats.completed_orders }}</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="bg-warning bg-opacity-10 p-3 rounded">
+                                <i class="fas fa-hourglass-half fa-2x text-warning"></i>
+                            </div>
+                        </div>
+                        <div class="ms-3">
+                            <p class="text-muted mb-1">Pending</p>
+                            <h5 class="mb-0 fw-bold">{{ stats.pending_orders }}</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="bg-info bg-opacity-10 p-3 rounded">
+                                <i class="fas fa-rupee-sign fa-2x text-info"></i>
+                            </div>
+                        </div>
+                        <div class="ms-3">
+                            <p class="text-muted mb-1">Total Spent</p>
+                            <h5 class="mb-0 fw-bold">₹{{ stats.total_spent|default:"0" }}</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders List -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Order History</h5>
+            <a href="{% url 'food-web:menu' %}" class="btn btn-sm btn-primary">
+                <i class="fas fa-plus"></i> Place New Order
+            </a>
+        </div>
+        
+        <div class="card-body p-0">
+            {% if orders %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="border-bottom px-4 py-3">Order ID</th>
+                                <th class="border-bottom px-4 py-3">Date & Time</th>
+                                <th class="border-bottom px-4 py-3">Items</th>
+                                <th class="border-bottom px-4 py-3">Amount</th>
+                                <th class="border-bottom px-4 py-3">Status</th>
+                                <th class="border-bottom px-4 py-3">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders %}
+                                <tr class="align-middle">
+                                    <td class="px-4 py-3">
+                                        <code class="text-muted small">{{ order.id|truncatechars:12 }}</code>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <small>
+                                            <div>{{ order.order_date|date:"M d, Y" }}</div>
+                                            <div class="text-muted">{{ order.order_date|time:"h:i A" }}</div>
+                                        </small>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <small>
+                                            {% if order.items.all %}
+                                                {{ order.items.count }} item{{ order.items.count|pluralize }}
+                                            {% else %}
+                                                <span class="text-muted">—</span>
+                                            {% endif %}
+                                        </small>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <strong>₹{{ order.total_amount }}</strong>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        {% if order.status == 'PLACED' %}
+                                            <span class="badge bg-primary">
+                                                <i class="fas fa-circle-notch"></i> Placed
+                                            </span>
+                                        {% elif order.status == 'CONFIRMED' %}
+                                            <span class="badge bg-info">
+                                                <i class="fas fa-check"></i> Confirmed
+                                            </span>
+                                        {% elif order.status == 'PREPARING' %}
+                                            <span class="badge bg-warning">
+                                                <i class="fas fa-spinner fa-spin"></i> Preparing
+                                            </span>
+                                        {% elif order.status == 'READY' %}
+                                            <span class="badge bg-success">
+                                                <i class="fas fa-check-double"></i> Ready
+                                            </span>
+                                        {% elif order.status == 'COMPLETED' %}
+                                            <span class="badge bg-success">
+                                                <i class="fas fa-check-circle"></i> Completed
+                                            </span>
+                                        {% elif order.status == 'CANCELLED' %}
+                                            <span class="badge bg-danger">
+                                                <i class="fas fa-times-circle"></i> Cancelled
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">{{ order.status }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <a href="{% url 'food-web:order-detail' order.id %}" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye"></i> View
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                {% if is_paginated %}
+                    <nav class="border-top p-4" aria-label="Page navigation">
+                        <ul class="pagination justify-content-center mb-0">
+                            {% if page_obj.has_previous %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page=1">First</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                                </li>
+                            {% endif %}
+
+                            {% for num in page_obj.paginator.page_range %}
+                                {% if page_obj.number == num %}
+                                    <li class="page-item active">
+                                        <span class="page-link">{{ num }}</span>
+                                    </li>
+                                {% else %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                                    </li>
+                                {% endif %}
+                            {% endfor %}
+
+                            {% if page_obj.has_next %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+                {% endif %}
+            {% else %}
+                <div class="text-center py-5">
+                    <div class="mb-3">
+                        <i class="fas fa-inbox fa-3x text-muted"></i>
+                    </div>
+                    <h5 class="text-muted">No Orders Yet</h5>
+                    <p class="text-muted small mb-3">You haven't placed any food orders yet.</p>
+                    <a href="{% url 'food-web:menu' %}" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Place Your First Order
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Order Status Legend -->
+    <div class="row mt-4">
+        <div class="col-md-8 offset-md-2">
+            <div class="card border-0 shadow-sm bg-light">
+                <div class="card-body">
+                    <h6 class="card-title fw-bold mb-3">Order Status Guide</h6>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <small>
+                                <span class="badge bg-primary me-2">Placed</span> Order has been submitted
+                            </small>
+                        </div>
+                        <div class="col-md-6">
+                            <small>
+                                <span class="badge bg-info me-2">Confirmed</span> Order confirmed by vendor
+                            </small>
+                        </div>
+                        <div class="col-md-6">
+                            <small>
+                                <span class="badge bg-warning me-2">Preparing</span> Food is being prepared
+                            </small>
+                        </div>
+                        <div class="col-md-6">
+                            <small>
+                                <span class="badge bg-success me-2">Ready</span> Ready for pickup
+                            </small>
+                        </div>
+                        <div class="col-md-6">
+                            <small>
+                                <span class="badge bg-success me-2">Completed</span> Order completed successfully
+                            </small>
+                        </div>
+                        <div class="col-md-6">
+                            <small>
+                                <span class="badge bg-danger me-2">Cancelled</span> Order was cancelled
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .table-hover tbody tr:hover {
+        background-color: rgba(0, 0, 0, 0.02);
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,253 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Place Food Order - Smart Campus{% endblock %}
+
+{% block page_title %}
+<h1 class="display-5 fw-bold">Place Order</h1>
+<p class="text-muted">Select your preferred break time slot and payment method</p>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-bottom">
+                    <h5 class="mb-0">Order Details</h5>
+                </div>
+
+                <form method="post" class="needs-validation" novalidate>
+                    {% csrf_token %}
+
+                    <div class="card-body">
+                        <!-- Break Time Slot Selection -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-3">
+                                <i class="fas fa-clock text-primary"></i> Select Break Time Slot
+                            </h6>
+                            
+                            {% if form.slot.errors %}
+                                <div class="alert alert-danger mb-3">
+                                    {{ form.slot.errors }}
+                                </div>
+                            {% endif %}
+
+                            <div class="row g-3">
+                                {% for option in form.slot %}
+                                    <div class="col-md-6">
+                                        <div class="form-check border rounded p-3 slot-option">
+                                            {{ option.tag }}
+                                            <label class="form-check-label w-100 cursor-pointer">
+                                                <span class="fw-bold d-block mb-1">
+                                                    6th Period Break
+                                                </span>
+                                                <small class="text-muted d-block">
+                                                    <i class="fas fa-clock me-1"></i> 12:00 PM - 1:00 PM
+                                                </small>
+                                            </label>
+                                        </div>
+                                    </div>
+                                {% empty %}
+                                    <div class="alert alert-info">
+                                        <i class="fas fa-info-circle"></i> No active break time slots available at the moment.
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Payment Method Selection -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-3">
+                                <i class="fas fa-credit-card text-primary"></i> Payment Method
+                            </h6>
+
+                            {% if form.payment_method.errors %}
+                                <div class="alert alert-danger mb-3">
+                                    {{ form.payment_method.errors }}
+                                </div>
+                            {% endif %}
+
+                            <div class="row g-3">
+                                {% for value, label in form.payment_method.field.choices %}
+                                    <div class="col-md-6">
+                                        <div class="form-check border rounded p-3 payment-option">
+                                            <input 
+                                                class="form-check-input" 
+                                                type="radio" 
+                                                name="payment_method" 
+                                                value="{{ value }}" 
+                                                id="payment_{{ value }}"
+                                                {% if form.payment_method.value == value %}checked{% endif %}
+                                            >
+                                            <label class="form-check-label w-100 cursor-pointer ms-2" for="payment_{{ value }}">
+                                                <span class="fw-bold d-block">
+                                                    {% if value == 'CARD' %}
+                                                        <i class="fas fa-credit-card"></i> Card Payment
+                                                    {% elif value == 'WALLET' %}
+                                                        <i class="fas fa-wallet"></i> Campus Wallet
+                                                    {% elif value == 'CASH' %}
+                                                        <i class="fas fa-money-bill"></i> Cash on Pickup
+                                                    {% else %}
+                                                        {{ label }}
+                                                    {% endif %}
+                                                </span>
+                                                <small class="text-muted d-block">
+                                                    {% if value == 'CARD' %}
+                                                        Pay securely with your card
+                                                    {% elif value == 'WALLET' %}
+                                                        Use your campus wallet balance
+                                                    {% elif value == 'CASH' %}
+                                                        Pay cash when collecting
+                                                    {% endif %}
+                                                </small>
+                                            </label>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Special Instructions -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-3">
+                                <i class="fas fa-pencil-alt text-primary"></i> Special Instructions (Optional)
+                            </h6>
+
+                            {% if form.special_instructions.errors %}
+                                <div class="alert alert-danger mb-3">
+                                    {{ form.special_instructions.errors }}
+                                </div>
+                            {% endif %}
+
+                            {{ form.special_instructions }}
+                            <small class="text-muted d-block mt-2">
+                                <i class="fas fa-lightbulb"></i> Let the vendor know about any allergies, preferences, or special requests
+                            </small>
+                        </div>
+
+                        <!-- Order Summary Card -->
+                        <div class="card bg-light border-0 mb-4">
+                            <div class="card-body">
+                                <h6 class="card-title fw-bold mb-3">Order Summary</h6>
+                                <div class="row mb-2">
+                                    <div class="col-6">
+                                        <small class="text-muted">Items:0</small>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <small><strong>0 item(s)</strong></small>
+                                    </div>
+                                </div>
+                                <div class="row mb-2">
+                                    <div class="col-6">
+                                        <small class="text-muted">Subtotal:</small>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <small><strong>₹0</strong></small>
+                                    </div>
+                                </div>
+                                <div class="row mb-2">
+                                    <div class="col-6">
+                                        <small class="text-muted">Delivery Fee:</small>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <small><strong>₹0</strong></small>
+                                    </div>
+                                </div>
+                                <hr class="my-2">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <small class="text-dark fw-bold">Total:</small>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <h6 class="mb-0 text-primary">₹0</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Info Alert -->
+                        <div class="alert alert-info mb-0">
+                            <i class="fas fa-info-circle"></i>
+                            <strong>Note:</strong> Add items from the menu before placing your order. Your order has been prepared for <strong>6th Period Break (12:00 PM - 1:00 PM)</strong>.
+                        </div>
+                    </div>
+
+                    <!-- Footer Buttons -->
+                    <div class="card-footer bg-white border-top py-3 d-flex gap-2 justify-content-between">
+                        <a href="{% url 'food-web:menu' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Menu
+                        </a>
+                        <button type="submit" class="btn btn-primary" disabled>
+                            <i class="fas fa-check"></i> Place Order
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Helpful Information -->
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold mb-3">
+                                <i class="fas fa-question-circle text-info"></i> How it works?
+                            </h6>
+                            <ol class="small mb-0">
+                                <li class="mb-2">Browse the menu and select items</li>
+                                <li class="mb-2">Choose your preferred break time slot</li>
+                                <li class="mb-2">Select a payment method</li>
+                                <li>Place your order and track status</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold mb-3">
+                                <i class="fas fa-clock text-success"></i> Preparation Time
+                            </h6>
+                            <p class="small mb-2">
+                                <strong>Standard:</strong> 10-15 minutes<br>
+                                <strong>Peak Hours:</strong> 15-20 minutes<br>
+                                <strong>Complex Dishes:</strong> 20-30 minutes
+                            </p>
+                            <small class="text-muted">
+                                We prepare fresh to maintain quality
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .slot-option, .payment-option {
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .slot-option:hover, .payment-option:hover {
+        border-color: var(--bs-primary) !important;
+        background-color: rgba(13, 110, 253, 0.02);
+    }
+
+    .slot-option input[type="radio"]:checked ~ label,
+    .payment-option input[type="radio"]:checked ~ label {
+        color: var(--bs-primary);
+        font-weight: 600;
+    }
+
+    .form-check-input:checked {
+        background-color: var(--bs-primary);
+        border-color: var(--bs-primary);
+    }
+</style>
+{% endblock %}

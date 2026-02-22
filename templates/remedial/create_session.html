@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Create Remedial Session{% endblock %}
+
+{% block page_title %}
+<h1 class="display-5 fw-bold">Create Remedial Session</h1>
+<p class="lead text-muted">Schedule a makeup class for students</p>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-5">
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label for="course_name" class="form-label fw-bold">
+                                <i class="fas fa-book"></i> Course Name
+                            </label>
+                            <input type="text" class="form-control" id="course_name" name="course_name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="scheduled_date" class="form-label fw-bold">
+                                <i class="fas fa-calendar"></i> Scheduled Date
+                            </label>
+                            <input type="date" class="form-control" id="scheduled_date" name="scheduled_date" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="start_time" class="form-label fw-bold">
+                                    <i class="fas fa-play"></i> Start Time
+                                </label>
+                                <input type="time" class="form-control" id="start_time" name="start_time" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="end_time" class="form-label fw-bold">
+                                    <i class="fas fa-stop"></i> End Time
+                                </label>
+                                <input type="time" class="form-control" id="end_time" name="end_time" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label fw-bold">
+                                <i class="fas fa-align-left"></i> Description
+                            </label>
+                            <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg fw-bold">
+                                <i class="fas fa-check"></i> Create Session
+                            </button>
+                            <a href="{% url 'home:index' %}" class="btn btn-secondary">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

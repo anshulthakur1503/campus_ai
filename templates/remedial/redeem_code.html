@@ -1,0 +1,232 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Redeem Remedial Code - Smart Campus{% endblock %}
+
+{% block page_title %}
+<h1 class="display-5 fw-bold">Redeem Remedial Code</h1>
+<p class="text-muted">Mark your attendance for remedial sessions</p>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <!-- Info Card -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-graduation-cap fa-3x text-primary mb-3"></i>
+                        <h4 class="fw-bold">Remedial Session</h4>
+                        <p class="text-muted">Enter your unique code to mark attendance</p>
+                    </div>
+
+                    <!-- Status Messages -->
+                    {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+
+                    <!-- Redemption Form -->
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+                            <label for="code-input" class="form-label fw-bold">
+                                <i class="fas fa-key"></i> Remedial Code
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-control form-control-lg" 
+                                id="code-input" 
+                                name="code"
+                                placeholder="Enter your 10-character code"
+                                maxlength="10"
+                                required
+                                autocomplete="off"
+                            >
+                            <small class="form-text text-muted d-block mt-2">
+                                <i class="fas fa-info-circle"></i> 
+                                You should have received this code from your faculty
+                            </small>
+                        </div>
+
+                        <!-- Character Count -->
+                        <div class="progress mb-4" style="height: 4px;">
+                            <div class="progress-bar" id="codeProgress" style="width: 0%"></div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold mb-3">
+                            <i class="fas fa-check-circle"></i> Redeem Code
+                        </button>
+
+                        <!-- Error Display -->
+                        {% if form.code.errors %}
+                        <div class="alert alert-danger mt-3">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <strong>Invalid Code</strong>
+                            <ul class="mb-0 mt-2">
+                                {% for error in form.code.errors %}
+                                <li>{{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+                    </form>
+                </div>
+            </div>
+
+            <!-- Success Example Card -->
+            <div class="card border-0 shadow-sm bg-light">
+                <div class="card-body p-4">
+                    <h6 class="fw-bold mb-3">
+                        <i class="fas fa-lightbulb"></i> How It Works
+                    </h6>
+                    <ol class="small mb-0">
+                        <li><strong>Receive Code:</strong> Faculty will share your unique remedial code</li>
+                        <li><strong>Enter Here:</strong> Paste or type your code above</li>
+                        <li><strong>Done!</strong> Your attendance will be automatically recorded</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar - Recent Sessions -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-calendar-check"></i> Your Remedial Sessions
+                    </h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <!-- Sample Session -->
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h6 class="fw-bold mb-0">Python Programming</h6>
+                            <span class="badge bg-warning">Pending</span>
+                        </div>
+                        <p class="text-muted small mb-2">
+                            <i class="fas fa-calendar-alt"></i> February 22, 2026
+                            <br>
+                            <i class="fas fa-clock"></i> 2:00 PM - 3:30 PM
+                            <br>
+                            <i class="fas fa-map-marker-alt"></i> Room A1-201
+                        </p>
+                        <small class="text-muted">Faculty: Dr. Smith</small>
+                    </div>
+
+                    <!-- Sample Session -->
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h6 class="fw-bold mb-0">Web Development</h6>
+                            <span class="badge bg-success">Completed</span>
+                        </div>
+                        <p class="text-muted small mb-2">
+                            <i class="fas fa-calendar-alt"></i> February 20, 2026
+                            <br>
+                            <i class="fas fa-clock"></i> 1:00 PM - 2:30 PM
+                            <br>
+                            <i class="fas fa-map-marker-alt"></i> Room B2-305
+                        </p>
+                        <small class="text-muted">Faculty: Prof. Johnson</small>
+                    </div>
+
+                    <!-- Sample Session -->
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h6 class="fw-bold mb-0">Data Structures</h6>
+                            <span class="badge bg-info">Upcoming</span>
+                        </div>
+                        <p class="text-muted small mb-2">
+                            <i class="fas fa-calendar-alt"></i> February 25, 2026
+                            <br>
+                            <i class="fas fa-clock"></i> 3:00 PM - 4:30 PM
+                            <br>
+                            <i class="fas fa-map-marker-alt"></i> Room C1-102
+                        </p>
+                        <small class="text-muted">Faculty: Dr. Williams</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Card -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-question-circle"></i> FAQ
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h6 class="fw-bold small">What if I lost my code?</h6>
+                        <p class="small text-muted mb-0">Contact your faculty immediately to request a new code</p>
+                    </div>
+                    <div class="mb-3">
+                        <h6 class="fw-bold small">Can I reuse a code?</h6>
+                        <p class="small text-muted mb-0">No, each code can be used only once</p>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold small">When does code expire?</h6>
+                        <p class="small text-muted mb-0">Code is valid until the session end time</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Styling -->
+<style>
+.form-control-lg {
+    border-radius: 10px;
+    border: 2px solid #e0e0e0;
+    padding: 15px;
+    font-size: 16px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-family: 'Courier New', monospace;
+}
+
+.form-control-lg:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-control-lg::placeholder {
+    font-weight: normal;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.btn-lg {
+    border-radius: 10px;
+    padding: 15px 30px;
+}
+
+.list-group-item {
+    border: none;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 1.5rem;
+}
+
+.list-group-item:last-child {
+    border-bottom: none;
+}
+</style>
+
+<!-- Script for character counter -->
+<script>
+document.getElementById('code-input').addEventListener('input', function() {
+    const length = this.value.length;
+    const percentage = (length / 10) * 100;
+    document.getElementById('codeProgress').style.width = percentage + '%';
+});
+</script>
+{% endblock %}

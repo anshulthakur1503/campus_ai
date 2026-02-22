@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Faculty Dashboard - Attendance{% endblock %}
+
+{% block page_title %}
+<h1 class="display-5 fw-bold">Attendance Dashboard</h1>
+<p class="lead text-muted">Manage attendance sessions</p>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <!-- Action Buttons -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <a href="{% url 'attendance-web:create-session' %}" class="btn btn-primary btn-lg">
+                <i class="fas fa-plus"></i> Create New Session
+            </a>
+        </div>
+    </div>
+
+    <!-- Sessions List -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-light">
+            <h5 class="mb-0 fw-bold">Active Sessions</h5>
+        </div>
+        <div class="card-body">
+            {% if sessions %}
+            <div class="row g-3">
+                {% for session in sessions %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold">{{ session.course_name|default:"Session" }}</h6>
+                            <p class="card-text text-muted small">
+                                <i class="fas fa-calendar"></i> {{ session.date|date:"d M Y" }}<br>
+                                <i class="fas fa-clock"></i> {{ session.start_time|time:"H:i" }} - {{ session.end_time|time:"H:i" }}<br>
+                                <i class="fas fa-users"></i> {{ session.attendance_records.count }} students marked
+                            </p>
+                            <a href="{% url 'attendance-web:mark-attendance' session.id %}" class="btn btn-sm btn-info">
+                                Mark Attendance
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> No active sessions. <a href="{% url 'attendance-web:create-session' %}" class="alert-link">Create one now</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

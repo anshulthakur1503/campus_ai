@@ -1,0 +1,377 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mark Attendance - Smart Campus{% endblock %}
+
+{% block page_title %}
+<h1 class="display-5 fw-bold">Mark Attendance</h1>
+<p class="text-muted">Record student attendance for your sessions</p>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Session Selection -->
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-list"></i> Active Sessions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr class="text-muted small">
+                                    <th>Course</th>
+                                    <th>Classroom</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th>Students</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Sample Session -->
+                                <tr>
+                                    <td>
+                                        <strong>Python Programming</strong>
+                                        <br>
+                                        <small class="text-muted">CS101</small>
+                                    </td>
+                                    <td>A1-201</td>
+                                    <td>
+                                        <i class="fas fa-clock text-muted"></i>
+                                        09:00 AM - 10:30 AM
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-success">
+                                            <i class="fas fa-play-circle"></i> Ongoing
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info">45/50</span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="selectSession(this)">
+                                            Mark
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Sample Session 2 -->
+                                <tr>
+                                    <td>
+                                        <strong>Web Development</strong>
+                                        <br>
+                                        <small class="text-muted">CS205</small>
+                                    </td>
+                                    <td>B2-305</td>
+                                    <td>
+                                        <i class="fas fa-clock text-muted"></i>
+                                        11:00 AM - 12:30 PM
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-warning">
+                                            <i class="fas fa-pause-circle"></i> Scheduled
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info">38/40</span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="selectSession(this)">
+                                            Mark
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Info -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0 fw-bold">Quick Stats</h5>
+                </div>
+                <div class="card-body">
+                    <div class="stat-item mb-3">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Today's Sessions</span>
+                            <strong class="text-primary">5</strong>
+                        </div>
+                    </div>
+                    <div class="stat-item mb-3">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Total Students</span>
+                            <strong class="text-success">234</strong>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Marked Today</span>
+                            <strong class="text-info">189</strong>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: 81%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0 fw-bold">Methods</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#faceRecognitionModal">
+                            <i class="fas fa-face-smile"></i> Face Recognition
+                        </button>
+                        <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#qrcodeModal">
+                            <i class="fas fa-qrcode"></i> QR Code Scan
+                        </button>
+                        <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#manualModal">
+                            <i class="fas fa-clipboard-list"></i> Manual Entry
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Marking Area -->
+    <div id="attendanceArea" style="display: none;">
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="alert alert-info" id="sessionInfo">
+                    <i class="fas fa-info-circle"></i> Select a session from the list to start marking attendance
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <!-- Search & Filter -->
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text bg-white">
+                        <i class="fas fa-search"></i>
+                    </span>
+                    <input 
+                        type="text" 
+                        class="form-control border-start-0" 
+                        placeholder="Search student by name/ID..."
+                        id="studentSearch"
+                    >
+                </div>
+            </div>
+
+            <!-- Bulk Actions -->
+            <div class="col-md-6">
+                <div class="btn-group w-100" role="group">
+                    <button type="button" class="btn btn-outline-success" onclick="markAllPresent()">
+                        <i class="fas fa-check-circle"></i> Mark All Present
+                    </button>
+                    <button type="button" class="btn btn-outline-danger" onclick="markAllAbsent()">
+                        <i class="fas fa-times-circle"></i> Mark All Absent
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student List for Attendance -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-bold">Class Roll Call</h5>
+                        <small class="text-muted">
+                            <strong id="presentCount">0</strong> Present | 
+                            <strong id="absentCount">0</strong> Absent
+                        </small>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" id="studentTable">
+                                <thead>
+                                    <tr class="text-muted small bg-light">
+                                        <th style="width: 50px;">Roll</th>
+                                        <th>Name</th>
+                                        <th>Enrollment ID</th>
+                                        <th style="width: 150px;">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Sample Student Row -->
+                                    <tr class="student-row">
+                                        <td class="fw-bold">01</td>
+                                        <td>
+                                            <strong>John Doe</strong>
+                                            <br>
+                                            <small class="text-muted">john.doe@lpu.in</small>
+                                        </td>
+                                        <td>
+                                            <code class="bg-light px-2 py-1 rounded">ENR001234</code>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <input type="radio" class="btn-check status-check" name="student-1" id="present-1" value="present">
+                                                <label class="btn btn-outline-success" for="present-1">
+                                                    <i class="fas fa-check"></i>
+                                                </label>
+
+                                                <input type="radio" class="btn-check status-check" name="student-1" id="absent-1" value="absent">
+                                                <label class="btn btn-outline-danger" for="absent-1">
+                                                    <i class="fas fa-times"></i>
+                                                </label>
+
+                                                <input type="radio" class="btn-check status-check" name="student-1" id="late-1" value="late">
+                                                <label class="btn btn-outline-warning" for="late-1">
+                                                    <i class="fas fa-clock"></i>
+                                                </label>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Sample Student Row 2 -->
+                                    <tr class="student-row">
+                                        <td class="fw-bold">02</td>
+                                        <td>
+                                            <strong>Jane Smith</strong>
+                                            <br>
+                                            <small class="text-muted">jane.smith@lpu.in</small>
+                                        </td>
+                                        <td>
+                                            <code class="bg-light px-2 py-1 rounded">ENR001235</code>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <input type="radio" class="btn-check status-check" name="student-2" id="present-2" value="present">
+                                                <label class="btn btn-outline-success" for="present-2">
+                                                    <i class="fas fa-check"></i>
+                                                </label>
+
+                                                <input type="radio" class="btn-check status-check" name="student-2" id="absent-2" value="absent">
+                                                <label class="btn btn-outline-danger" for="absent-2">
+                                                    <i class="fas fa-times"></i>
+                                                </label>
+
+                                                <input type="radio" class="btn-check status-check" name="student-2" id="late-2" value="late">
+                                                <label class="btn btn-outline-warning" for="late-2">
+                                                    <i class="fas fa-clock"></i>
+                                                </label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-light d-flex gap-2">
+                        <button class="btn btn-primary" onclick="submitAttendance()">
+                            <i class="fas fa-check-circle"></i> Submit Attendance
+                        </button>
+                        <button class="btn btn-secondary" onclick="cancelAttendance()">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Face Recognition Modal -->
+<div class="modal fade" id="faceRecognitionModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-face-smile"></i> Face Recognition Attendance
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center py-5">
+                <i class="fas fa-camera fa-3x text-primary mb-3"></i>
+                <p class="text-muted">Feature coming soon. Students will be able to mark attendance using face recognition.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Styles -->
+<style>
+.btn-group-sm .btn-check:checked + .btn {
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+}
+
+.student-row {
+    transition: background-color 0.2s ease;
+}
+
+.student-row:hover {
+    background-color: #f8f9fa;
+}
+
+.stat-item {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+</style>
+
+<!-- Scripts -->
+<script>
+function selectSession(btn) {
+    document.getElementById('attendanceArea').style.display = 'block';
+    
+    // Highlight selected row
+    document.querySelectorAll('tbody tr').forEach(tr => tr.classList.remove('table-active'));
+    btn.closest('tr').classList.add('table-active');
+    
+    // Scroll to attendance area
+    document.getElementById('attendanceArea').scrollIntoView({ behavior: 'smooth' });
+}
+
+function markAllPresent() {
+    document.querySelectorAll('[id^="present-"]').forEach(el => el.checked = true);
+    updateCounts();
+}
+
+function markAllAbsent() {
+    document.querySelectorAll('[id^="absent-"]').forEach(el => el.checked = true);
+    updateCounts();
+}
+
+function updateCounts() {
+    const presentCount = document.querySelectorAll('[id^="present-"]:checked').length;
+    const absentCount = document.querySelectorAll('[id^="absent-"]:checked').length;
+    
+    document.getElementById('presentCount').textContent = presentCount;
+    document.getElementById('absentCount').textContent = absentCount;
+}
+
+function submitAttendance() {
+    alert('Attendance submitted successfully!');
+    document.getElementById('attendanceArea').style.display = 'none';
+}
+
+function cancelAttendance() {
+    document.getElementById('attendanceArea').style.display = 'none';
+}
+
+// Update counts when status changes
+document.querySelectorAll('.status-check').forEach(el => {
+    el.addEventListener('change', updateCounts);
+});
+</script>
+{% endblock %}

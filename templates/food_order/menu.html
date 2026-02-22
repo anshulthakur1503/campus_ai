@@ -1,0 +1,350 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Food Menu - Smart Campus{% endblock %}
+
+{% block page_title %}
+<h1 class="display-5 fw-bold">Food Menu</h1>
+<p class="text-muted">Browse and order food for your break time</p>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Filters & Search Section -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="input-group">
+                <span class="input-group-text bg-white border-end-0">
+                    <i class="fas fa-search"></i>
+                </span>
+                <input 
+                    type="text" 
+                    class="form-control border-start-0" 
+                    placeholder="Search menu items..."
+                    id="searchInput"
+                >
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="btn-group w-100" role="group">
+                <button type="button" class="btn btn-outline-primary active" data-filter="all">
+                    All Items
+                </button>
+                <button type="button" class="btn btn-outline-primary" data-filter="vegetarian">
+                    <i class="fas fa-leaf"></i> Vegetarian
+                </button>
+                <button type="button" class="btn btn-outline-primary" data-filter="non-vegetarian">
+                    Non-Vegetarian
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Items Grid -->
+    <div class="row g-4 mb-5">
+        <!-- Sample Menu Item 1 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0 menu-item" data-category="vegetarian">
+                <div style="height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); overflow: hidden;">
+                    <i class="fas fa-leaf fa-4x text-white d-flex align-items-center justify-content-center h-100"></i>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5 class="card-title fw-bold mb-0">Paneer Tikka</h5>
+                        <span class="badge bg-success">
+                            <i class="fas fa-leaf"></i> Veg
+                        </span>
+                    </div>
+                    <p class="text-muted small flex-grow-1">
+                        Marinated paneer cubes grilled to perfection with bell peppers and spices
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="mb-0">
+                            <strong>₹120</strong>
+                            <span class="text-muted small">
+                                <del>₹150</del>
+                            </span>
+                        </h6>
+                        <small class="badge bg-warning">Popular</small>
+                    </div>
+                    <button class="btn btn-primary btn-sm w-100" data-item="paneer-tikka">
+                        <i class="fas fa-shopping-cart"></i> Add to Order
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sample Menu Item 2 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0 menu-item" data-category="non-vegetarian">
+                <div style="height: 200px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); overflow: hidden;">
+                    <i class="fas fa-drumstick-bite fa-4x text-white d-flex align-items-center justify-content-center h-100"></i>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5 class="card-title fw-bold mb-0">Chicken Biryani</h5>
+                        <span class="badge bg-danger">
+                            <i class="fas fa-drumstick-bite"></i> Non-Veg
+                        </span>
+                    </div>
+                    <p class="text-muted small flex-grow-1">
+                        Aromatic rice cooked with tender chicken, spices, and mint leaves
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="mb-0">
+                            <strong>₹160</strong>
+                            <span class="text-muted small">
+                                <del>₹200</del>
+                            </span>
+                        </h6>
+                        <small class="badge bg-warning">Best Seller</small>
+                    </div>
+                    <button class="btn btn-primary btn-sm w-100" data-item="chicken-biryani">
+                        <i class="fas fa-shopping-cart"></i> Add to Order
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sample Menu Item 3 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0 menu-item" data-category="vegetarian">
+                <div style="height: 200px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); overflow: hidden;">
+                    <i class="fas fa-carrot fa-4x text-white d-flex align-items-center justify-content-center h-100"></i>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5 class="card-title fw-bold mb-0">Veggie Salad</h5>
+                        <span class="badge bg-success">
+                            <i class="fas fa-leaf"></i> Veg
+                        </span>
+                    </div>
+                    <p class="text-muted small flex-grow-1">
+                        Fresh vegetable salad with olive oil and lemon dressing
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="mb-0">
+                            <strong>₹80</strong>
+                        </h6>
+                        <small class="badge bg-info">Light Meal</small>
+                    </div>
+                    <button class="btn btn-primary btn-sm w-100" data-item="veggie-salad">
+                        <i class="fas fa-shopping-cart"></i> Add to Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Time Slots Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-clock"></i> Select Break Time Slot
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <!-- Morning Break -->
+                        <div class="col-md-3">
+                            <div class="border rounded p-3 text-center cursor-pointer slot-card" data-slot="morning" style="border-color: #ffc107; border-width: 2px;">
+                                <h6 class="fw-bold mb-2">
+                                    <i class="fas fa-coffee"></i> Morning Break
+                                </h6>
+                                <p class="mb-2">10:00 AM - 10:30 AM</p>
+                                <small class="text-muted">Capacity: <strong>45/50</strong></small>
+                                <div class="progress mt-2" style="height: 4px;">
+                                    <div class="progress-bar bg-warning" style="width: 90%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lunch -->
+                        <div class="col-md-3">
+                            <div class="border rounded p-3 text-center cursor-pointer slot-card" data-slot="lunch">
+                                <h6 class="fw-bold mb-2">
+                                    <i class="fas fa-utensils"></i> Lunch
+                                </h6>
+                                <p class="mb-2">12:30 PM - 1:30 PM</p>
+                                <small class="text-muted">Capacity: <strong>20/100</strong></small>
+                                <div class="progress mt-2" style="height: 4px;">
+                                    <div class="progress-bar bg-success" style="width: 20%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Afternoon Snack -->
+                        <div class="col-md-3">
+                            <div class="border rounded p-3 text-center cursor-pointer slot-card" data-slot="snack">
+                                <h6 class="fw-bold mb-2">
+                                    <i class="fas fa-cookie"></i> Snack Time
+                                </h6>
+                                <p class="mb-2">3:00 PM - 3:30 PM</p>
+                                <small class="text-muted">Capacity: <strong>60/80</strong></small>
+                                <div class="progress mt-2" style="height: 4px;">
+                                    <div class="progress-bar bg-danger" style="width: 75%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Evening -->
+                        <div class="col-md-3">
+                            <div class="border rounded p-3 text-center cursor-pointer slot-card" data-slot="evening">
+                                <h6 class="fw-bold mb-2">
+                                    <i class="fas fa-moon"></i> Evening
+                                </h6>
+                                <p class="mb-2">5:00 PM - 5:30 PM</p>
+                                <small class="text-muted">Capacity: <strong>15/40</strong></small>
+                                <div class="progress mt-2" style="height: 4px;">
+                                    <div class="progress-bar bg-info" style="width: 38%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="peakHourWarning" class="alert alert-warning mt-3" style="display: none;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <strong>Peak Hour Alert!</strong> This slot is expected to be busy. Consider choosing a less popular time slot.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Section -->
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Empty State -->
+            <div class="card border-0 shadow-sm text-center py-5" id="emptyCart">
+                <i class="fas fa-shopping-cart fa-3x text-muted opacity-50 mb-3"></i>
+                <p class="text-muted">Your cart is empty. Add items to get started!</p>
+            </div>
+
+            <!-- Cart Items (will be populated by JS) -->
+            <div id="cartItems" style="display: none;"></div>
+        </div>
+
+        <!-- Cart Summary -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm sticky-top" style="top: 100px;">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-receipt"></i> Order Summary
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3 pb-3 border-bottom">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal:</span>
+                            <span class="fw-bold">₹<span id="subtotal">0</span></span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Taxes (5%):</span>
+                            <span class="fw-bold">₹<span id="tax">0</span></span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Delivery:</span>
+                            <span class="fw-bold text-success">Free</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-2">Selected Slot:</h6>
+                        <p class="mb-0" id="selectedSlot">Please select a time slot</p>
+                    </div>
+
+                    <div class="alert alert-info small mb-3">
+                        <i class="fas fa-info-circle"></i>
+                        Payment can be made at the counter or online.
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary flex-grow-1" id="checkoutBtn" disabled>
+                            <i class="fas fa-arrow-right"></i> Proceed to Checkout
+                        </button>
+                        <button class="btn btn-outline-secondary" id="clearCartBtn">
+                            <i class="fas fa-trash"></i> Clear
+                        </button>
+                    </div>
+                </div>
+                <div class="card-footer bg-light">
+                    <div class="d-flex justify-content-between">
+                        <strong>Total:</strong>
+                        <h5 class="mb-0">₹<span id="total">0</span></h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Styling -->
+<style>
+.menu-item {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+.slot-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.slot-card:hover {
+    background-color: #f8f9fa;
+}
+
+.slot-card.active {
+    border-color: #007bff !important;
+    background-color: #e7f3ff;
+}
+
+.btn:disabled {
+    cursor: not-allowed;
+}
+</style>
+
+<!-- Scripts -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Filter functionality
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const filter = this.dataset.filter;
+            document.querySelectorAll('.menu-item').forEach(item => {
+                if (filter === 'all' || item.dataset.category === filter) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Slot selection
+    document.querySelectorAll('.slot-card').forEach(card => {
+        card.addEventListener('click', function() {
+            document.querySelectorAll('.slot-card').forEach(c => c.classList.remove('active'));
+            this.classList.add('active');
+            
+            const slot = this.dataset.slot;
+            document.getElementById('selectedSlot').textContent = slot.charAt(0).toUpperCase() + slot.slice(1);
+            
+            // Show peak hour warning for busy slots
+            if (slot === 'morning' || slot === 'snack') {
+                document.getElementById('peakHourWarning').style.display = '';
+            } else {
+                document.getElementById('peakHourWarning').style.display = 'none';
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Remedial Attendance{% endblock %}
+
+{% block page_title %}
+<h1 class="display-5 fw-bold">My Remedial Attendance</h1>
+<p class="lead text-muted">Track your remedial session attendance</p>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-light">
+            <h5 class="mb-0 fw-bold">Attended Sessions</h5>
+        </div>
+        <div class="card-body">
+            {% if attendance_records %}
+            <div class="row g-3">
+                {% for attendance in attendance_records %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold">{{ attendance.session.course_name }}</h6>
+                            <p class="card-text text-muted small">
+                                <i class="fas fa-calendar"></i> {{ attendance.session.scheduled_date|date:"d M Y" }}<br>
+                                <i class="fas fa-clock"></i> {{ attendance.session.start_time|time:"H:i" }}<br>
+                                <span class="badge bg-success">Attended</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> You haven't attended any remedial sessions yet.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
